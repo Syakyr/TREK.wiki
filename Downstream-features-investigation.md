@@ -5,9 +5,10 @@ Searches covered the issue tracker (GitHub search API) and the Discussions board
 (search UI) for: `json export`, `json import`, `itinerary json`, `export itinerary`,
 `export whole trip`, `markdown`, `copy as text`, `marker photo`, `export trip`.
 
-Our branches live on this fork: `feat/map-marker-mode`, `feat/copy-markdown-export`,
-and the combined deploy branch `v5-downstream` (JSON itinerary export/import is the
-third commit, `f8ed1a34a`).
+Our branches live on this fork, all rebased onto upstream `dev` (which contains
+`main` and is 8 commits ahead of it): `feat/map-marker-mode` (`0c86239db`),
+`feat/copy-markdown-export` (`c82686dcf`), `feat/itinerary-json` (`3902b48d6`),
+and the combined deploy branch `v5-downstream` (the three replayed flat on `dev`).
 
 ## 1. Copy markdown itinerary export — no prior request found
 
@@ -44,7 +45,8 @@ Closest existing work, none of which covers a whole-trip JSON round-trip:
 
 Our take: a `trek-itinerary-v1` document (trip, days, places, assignments, notes,
 bookings; every row carries a stable `ref`) exported per trip and importable either
-as a new trip or appended to an existing one, matching by ref/date/name+coordinates.
+as a new trip or appended to an existing one, matching by ref/date/name+coordinates
+(`feat/itinerary-json`, `3902b48d6`).
 Known gaps to state in the discussion: tags and accommodations are exported but not
 re-imported; new-trip import is API-only (`POST /api/trips/import-json`) until the
 discussion settles whether it wants a dashboard UI.
